@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../" data-noswitch data-palette="onego" data-concept="1">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onego Shipping — the brand in use</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/palettes.css">
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+/* THE BRAND IN USE (11 Dec)
+   One page that shows each concept, in each colour version, on business cards, an e-mail
+   signature, a letter, an invoice, a presentation slide and the trade fair stand.
+   <html data-concept="1|2|3"> picks the concept, data-second="green|sky" the colour
+   (concepts 1 and 2 only; concept 3 keeps its own dark blue and water). */
+
+/* ---- what makes each concept itself: type, corners, labels ---- */
+[data-concept="1"] { --f-head: 800 1em/1.08 "Montserrat", system-ui, sans-serif; --f-body: "Source Sans 3", system-ui, sans-serif; --f-label: 700 .68em/1.3 "Montserrat", system-ui, sans-serif; --label-ls: .14em; --label-tt: uppercase; --head-ls: -.015em; --r: 2px; --r-s: 2px; }
+[data-concept="2"] { --f-head: 700 1em/1.04 "Inter Tight", system-ui, sans-serif; --f-body: "Inter Tight", system-ui, sans-serif; --f-label: 600 .78em/1.3 "Inter Tight", system-ui, sans-serif; --label-ls: 0; --label-tt: none; --head-ls: -.035em; --r: 22px; --r-s: 12px; }
+[data-concept="3"] { --f-head: 300 1.06em/1.04 "Newsreader", Georgia, serif; --f-body: "Newsreader", Georgia, serif; --f-label: 500 .62em/1.4 "IBM Plex Mono", monospace; --label-ls: .12em; --label-tt: uppercase; --head-ls: -.022em; --r: 0px; --r-s: 0px;
+  --ink: #14212E; --ink-soft: #526070; --deep: #0F2134; --deep-alt: #1C2D40; --line-deep: #2B3D52; --on-deep-soft: #B4BFCC; }
+[data-concept="2"]:not([data-second]) { --deep: #926947; --deep-alt: #A27A58; --on-deep: #FFFFFF; --on-deep-soft: #F1E4D7; --line-deep: #B08B6B; --accent-on-deep: #FFFFFF; }
+[data-concept="2"]:not([data-second]) .on-deep .ologo { --logo-bronze: #FFFFFF; }
+
+body { font: 400 17px/1.6 var(--f-body); background: var(--bg-alt); padding-bottom: 110px; }
+.wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
+h1, h2 { font: var(--f-head); letter-spacing: var(--head-ls); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 4.6vw, 62px); padding: 72px 0 8px; }
+h2 { font-size: clamp(24px, 2.4vw, 32px); margin: 84px 0 26px; }
+h1 em, h2 em, .hd em { font-style: normal; }
+[data-concept="3"] h1 em, [data-concept="3"] h2 em, [data-concept="3"] .hd em { font-style: italic; color: var(--accent); }
+[data-concept="3"] .on-deep .hd em { color: var(--accent-on-deep); }
+.intro { color: var(--ink-soft); max-width: 46em; margin: 0; }
+.lbl { font: var(--f-label); letter-spacing: var(--label-ls); text-transform: var(--label-tt); }
+.hd { font: var(--f-head); letter-spacing: var(--head-ls); }
+.on-deep { background: var(--deep); color: var(--on-deep); }
+.on-deep .ologo { --logo-bronze: var(--accent-on-deep); }
+.rule { display: block; width: 3.2em; height: 3px; background: var(--accent); }
+[data-concept="2"] .rule { border-radius: 3px; } [data-concept="3"] .rule { height: 1px; width: 5em; }
+.row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.shadow { box-shadow: 0 1px 2px rgba(20, 20, 20, .08), 0 18px 40px -18px rgba(20, 20, 20, .28); }
+
+/* concept 1: the lighthouse beam · concept 3: chart ticks and the compass rose */
+.deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.deco svg { display: none; }
+[data-concept="1"] .deco::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49.6%, color-mix(in srgb, var(--on-deep) 9%, transparent) 50%); clip-path: polygon(100% 0, 100% 62%, 0 100%); }
+[data-concept="3"] .deco svg { display: block; position: absolute; right: -30%; top: 50%; width: 62%; max-width: none; transform: translateY(-50%); color: var(--accent-on-deep); opacity: .42; }
+[data-concept="3"] .ticks::before, [data-concept="3"] .ticks::after { content: ""; position: absolute; width: 10px; height: 10px; border: solid var(--accent-on-deep); opacity: .8; }
+[data-concept="3"] .ticks::before { left: 8px; top: 8px; border-width: 1px 0 0 1px; }
+[data-concept="3"] .ticks::after { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
+
+/* ---- business cards (85 × 55 mm) ---- */
+.card { position: relative; width: 425px; height: 275px; border-radius: var(--r-s); padding: 30px 32px; display: flex; flex-direction: column; flex: none; }
+.card-front { align-items: center; justify-content: center; }
+.card-front .ologo { font-size: 44px; position: relative; }
+/* concept 3 only: a small switch puts the water behind the front instead of the plain blue */
+.sea-pick { display: none; }
+[data-concept="3"] .sea-pick { display: inline-flex; align-items: center; gap: 10px; margin: -8px 0 18px; padding: 0; border: 0; background: none; color: var(--ink-soft); font: var(--f-label); font-size: 11px; letter-spacing: var(--label-ls); text-transform: uppercase; cursor: pointer; }
+.sea-pick i { width: 34px; height: 18px; border-radius: 18px; background: var(--line); position: relative; transition: background .2s; }
+.sea-pick i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sea-pick[aria-pressed="true"] i { background: var(--accent); } .sea-pick[aria-pressed="true"] i::after { transform: translateX(16px); }
+[data-concept="3"] .card-front.is-sea { background: linear-gradient(rgba(10, 22, 36, .28), rgba(10, 22, 36, .42)), url(../shared/video/sea-loop.jpg) center / cover; }
+[data-concept="3"] .card-front.is-sea .deco { display: none; }
+.card-back { background: var(--surface, #fff); justify-content: space-between; }
+.card-back .ologo { font-size: 24px; }
+.card-back .hd { font-size: 25px; } .card-back .lbl { color: var(--accent); margin-top: 6px; display: block; }
+.card-back dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; font-size: 14.5px; line-height: 1.45; }
+.card-back dt { font: var(--f-label); letter-spacing: var(--label-ls); text-transform: var(--label-tt); color: var(--ink-soft); align-self: center; } .card-back dd { margin: 0; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; }
+[data-concept="2"] .card-back { background: var(--surface, #fff); } [data-concept="2"] .card-back dl { background: var(--bg-alt); border-radius: 12px; padding: 12px 16px; margin: 0 -8px -8px; }
+[data-concept="3"] .card-back { background: var(--surface); border: 1px solid var(--line); } [data-concept="3"] .card-back dl { border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* ---- e-mail signature ---- */
+.mail { width: min(760px, 100%); background: #fff; color: #23262B; border-radius: 10px; overflow: hidden; font: 400 15px/1.55 -apple-system, "Segoe UI", Arial, sans-serif; }
+.mail-bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; background: #ECEEF1; font-size: 13px; color: #5B616A; }
+.mail-bar i { width: 11px; height: 11px; border-radius: 50%; background: #C9CDD3; } .mail-bar span { margin-left: 10px; }
+.mail-head { padding: 12px 26px; border-bottom: 1px solid #E6E8EB; font-size: 14px; color: #5B616A; } .mail-head b { color: #23262B; font-weight: 500; }
+.mail-body { padding: 22px 26px 30px; } .mail-body p { margin: 0 0 14px; }
+.sig { margin-top: 26px; display: flex; gap: 22px; align-items: center; color: var(--ink); font-family: var(--f-body); }
+.sig-mark { flex: none; padding: 20px 22px; border-radius: var(--r-s); position: relative; } .sig-mark .ologo { font-size: 25px; }
+.sig-txt { font-size: 14.5px; line-height: 1.5; } .sig-txt .hd { font-size: 20px; display: block; } .sig-txt .lbl { color: var(--accent); display: block; margin: 3px 0 9px; }
+.sig-txt a { color: inherit; text-decoration: none; } .sig-txt .sep { color: var(--accent); margin: 0 7px; }
+[data-concept="1"] .sig { border-top: 3px solid var(--accent); padding-top: 20px; }
+[data-concept="3"] .sig { border-top: 1px solid var(--line); padding-top: 20px; }
+
+/* ---- letter and invoice (A4, drawn at 794 × 1123 and shown smaller) ---- */
+.sheet { position: relative; width: 794px; height: 1123px; zoom: .7; background: #fff; color: var(--ink); padding: 76px 84px 0; font-size: 15.5px; line-height: 1.6; flex: none; display: flex; flex-direction: column; }
+.sheet-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.sheet-top .ologo { font-size: 34px; }
+.sheet-addr { text-align: right; font-size: 13px; line-height: 1.55; color: var(--ink-soft); } .sheet-addr b { color: var(--ink); font-weight: 600; }
+.sheet .to { margin: 74px 0 44px; } .sheet .meta { color: var(--ink-soft); font-size: 14px; }
+.sheet .hd { font-size: 27px; margin: 0 0 20px; display: block; } .sheet p { margin: 0 0 14px; max-width: 34em; }
+.sheet-foot { margin-top: auto; padding: 18px 0 30px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--ink-soft); font: var(--f-label); font-size: 11px; letter-spacing: var(--label-ls); text-transform: var(--label-tt); }
+[data-concept="1"] .sheet::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 10px; background: var(--accent); }
+[data-concept="2"] .sheet { border-radius: 6px; } [data-concept="2"] .sheet-foot { border: 0; background: var(--bg-alt); border-radius: 16px; padding: 16px 22px; margin-bottom: 34px; }
+[data-concept="3"] .sheet { background: var(--surface); }
+.inv-band { margin: -76px -84px 0; padding: 60px 84px 44px; position: relative; display: flex; justify-content: space-between; align-items: flex-end; }
+.inv-band .ologo { font-size: 34px; position: relative; } .inv-band .hd { font-size: 44px; margin: 0; position: relative; }
+[data-concept="2"] .inv-band { margin: -52px -60px 0; border-radius: 22px; padding: 46px 40px 38px; }
+.inv-meta { display: grid; grid-template-columns: 1fr auto; gap: 30px; margin: 44px 0 38px; } .inv-meta dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 2px 22px; font-size: 14px; } .inv-meta dt { color: var(--ink-soft); } .inv-meta dd { margin: 0; text-align: right; }
+.inv table { width: 100%; border-collapse: collapse; font-size: 14.5px; } .inv th { text-align: left; font: var(--f-label); font-size: 11px; letter-spacing: var(--label-ls); text-transform: var(--label-tt); color: var(--ink-soft); padding: 0 0 10px; border-bottom: 2px solid var(--accent); }
+.inv td { padding: 13px 0; border-bottom: 1px solid var(--line); } .inv th:last-child, .inv td:last-child { text-align: right; } .inv td small { display: block; color: var(--ink-soft); font-size: 13px; }
+.inv-total { margin: 26px 0 0 auto; width: 300px; font-size: 14.5px; } .inv-total div { display: flex; justify-content: space-between; padding: 5px 0; }
+.inv-total .sum { margin-top: 10px; padding: 14px 18px; border-radius: var(--r-s); font-weight: 600; font-size: 17px; }
+[data-concept="3"] .inv th { border-bottom-width: 1px; }
+
+/* ---- presentation slide (16 : 9) ---- */
+.slide { position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; border-radius: var(--r-s); overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; }
+.slide-txt { position: relative; padding: 6cqw 5cqw 4cqw 6cqw; display: flex; flex-direction: column; }
+.slide-txt .ologo { font-size: 2.5cqw; } .slide-txt .hd { font-size: 5.2cqw; margin-top: auto; } .slide-txt p { font-size: 1.75cqw; line-height: 1.45; margin: 2cqw 0 0; color: var(--on-deep-soft); max-width: 22em; }
+.slide-txt .rule { margin-top: 2.6cqw; } .slide-foot { margin-top: auto; padding-top: 3cqw; display: flex; justify-content: space-between; font-size: 1.5cqw; color: var(--on-deep-soft); }
+.slide-pic { position: relative; background: url(../shared/photos/shipsun.jpg) center / cover; }
+[data-concept="2"] .slide { padding: 1.6cqw; gap: 1.6cqw; background: var(--bg-alt); } [data-concept="2"] .slide-txt, [data-concept="2"] .slide-pic { border-radius: 2.4cqw; } [data-concept="2"] .slide-txt { background: var(--deep); }
+/* concept 3: one full slide, plain dark blue with the compass rose, or with the water behind it (switch) */
+[data-concept="3"] .slide { grid-template-columns: 1fr; background: var(--deep); } [data-concept="3"] .slide-pic { display: none; }
+[data-concept="3"] .slide-txt { padding-right: 46cqw; } [data-concept="3"] .slide-txt .hd { font-size: 5.6cqw; }
+[data-concept="3"] .slide .deco svg { right: -6%; width: 50%; }
+[data-concept="3"] .slide.is-sea { background: linear-gradient(90deg, rgba(10, 22, 36, .55), rgba(10, 22, 36, .12)), url(../shared/video/sea-loop.jpg) center / cover; }
+[data-concept="3"] .slide.is-sea .slide-txt { background: none; } [data-concept="3"] .slide.is-sea .deco { display: none; } [data-concept="3"] .slide.is-sea .slide-txt p, [data-concept="3"] .slide.is-sea .slide-foot { color: var(--on-deep); }
+
+/* ---- trade fair stand: their own photo, with the new branding laid over the back walls ---- */
+.fair { position: relative; width: min(860px, 100%); aspect-ratio: 1600 / 1598; overflow: hidden; border-radius: var(--r-s); }
+.fair-stage { position: absolute; left: 0; top: 0; width: 1600px; height: 1598px; transform-origin: 0 0; }
+.fair-stage > img, .fair-top { position: absolute; inset: 0; width: 1600px; height: 1598px; max-width: none; }
+.fp { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; filter: blur(.5px) saturate(.9) brightness(.97); }
+.fp::after { content: ""; position: absolute; inset: 0; background: var(--glow, none), linear-gradient(to bottom, rgba(255, 244, 220, .10), rgba(0, 0, 0, .10)); pointer-events: none; }
+.fp-logo { display: grid; place-items: center; background: var(--deep); color: var(--on-deep); }
+.fp-logo .ologo { font-size: 118px; --logo-bronze: var(--accent-on-deep); }
+.fp-l { width: 800px; height: 560px; --glow: radial-gradient(ellipse 46% 60% at 58% 0%, rgba(255, 240, 200, .5), transparent 70%), radial-gradient(ellipse 34% 50% at 88% 6%, rgba(255, 240, 200, .42), transparent 70%); }
+.fp-r { width: 880px; height: 470px; --glow: radial-gradient(ellipse 40% 70% at 40% 0%, rgba(255, 240, 200, .5), transparent 70%); }
+.fp-main { width: 800px; height: 1450px; color: #fff; background: linear-gradient(to bottom, rgba(20, 30, 40, .05), rgba(20, 30, 40, .3)), url(../shared/photos/lighthouse.jpg) -1024px -60px / auto 900px no-repeat #6E7B86; }
+.fp-main .say { position: absolute; left: 400px; top: 150px; width: 380px; font: var(--f-head); font-size: 56px; letter-spacing: var(--head-ls); text-shadow: 0 2px 18px rgba(0, 0, 0, .35); }
+.fp-main .say em { font-style: normal; } .fp-main .rule { margin-top: 26px; height: 6px; }
+.fp-main [data-map], .fp-main .fp-rose { display: none; }
+[data-concept="1"][data-second] .fp-main { background: var(--teal-streak); color: var(--on-deep); } [data-concept="1"][data-second] .fp-main .say { text-shadow: none; left: 70px; top: 110px; width: 660px; font-size: 84px; }
+[data-concept="2"] .fp-main { background: var(--bg-alt); color: var(--ink); } [data-concept="2"] .fp-main .say { left: 60px; top: 70px; width: 680px; font-size: 88px; text-shadow: none; }
+[data-concept="2"] .fp-main [data-map] { display: block; position: absolute; left: -330px; top: 290px; width: 1500px; } [data-concept="2"] .fp-main .omap-label, [data-concept="2"] .fp-main .omap-tag, [data-concept="2"] .fp-main .omap-pole { display: none; }
+[data-concept="2"] .fp-main .omap-land { fill: var(--second-soft); } [data-concept="2"] .fp-main .omap-route { stroke-width: 5; stroke-dasharray: none; } [data-concept="2"] .fp-main .omap-dot { r: 9; }
+[data-concept="2"] .fp-logo .ologo { --logo-bronze: var(--accent-on-deep); }
+[data-concept="3"] .fp-main { background: linear-gradient(to bottom, rgba(10, 22, 36, .1), rgba(10, 22, 36, .35)), url(../shared/video/sea-loop.jpg) center / cover; } [data-concept="3"] .fp-main .say { left: 60px; top: 80px; width: 700px; font-size: 104px; } [data-concept="3"] .fp-main .say em { font-style: italic; color: var(--accent-on-deep); }
+[data-concept="3"] .fp-main .fp-rose { display: block; position: absolute; left: 260px; top: 300px; width: 760px; max-width: none; color: var(--accent-on-deep); opacity: .5; } [data-concept="3"] .fp-main .rule { display: none; }
+.fp-tv { width: 900px; height: 540px; background: linear-gradient(to top, rgba(0, 0, 0, .5), transparent 55%), url(../shared/photos/ship.jpg) center / cover; color: #fff; filter: blur(.5px) brightness(1.06); }
+.fp-tv .ologo { position: absolute; left: 44px; bottom: 40px; font-size: 58px; --logo-bronze: #E2B88F; } .fp-tv .lbl { position: absolute; right: 44px; bottom: 52px; font-size: 22px; }
+.fp-tv::after { background: none; }
+
+/* ---- the switch bar ---- */
+.bsw { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 50; display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; background: rgba(22, 24, 28, .94); color: #fff; font: 500 13px/1 "Inter Tight", system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); white-space: nowrap; }
+.bsw span { opacity: .55; text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; padding: 0 6px 0 8px; }
+.bsw button, .bsw a { font: inherit; color: inherit; background: none; border: 0; padding: 8px 12px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.bsw button[aria-pressed="true"] { background: #fff; color: #16181C; } .bsw button:disabled { opacity: .3; cursor: default; } .bsw i { width: 1px; height: 18px; background: rgba(255, 255, 255, .22); margin: 0 4px; }
+@media (max-width: 900px) { .sheet { zoom: .42; } .card { zoom: .8; } .bsw { max-width: calc(100% - 16px); overflow-x: auto; } .sig { flex-direction: column; align-items: flex-start; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="rose" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+    <circle cx="100" cy="100" r="96" stroke-width=".6"/><circle cx="100" cy="100" r="78" stroke-width=".4" stroke-dasharray="1 4"/>
+    <path stroke-width=".5" d="M100 0V200M0 100H200M29.3 29.3 170.7 170.7M170.7 29.3 29.3 170.7"/>
+    <path stroke-width=".8" d="M100 22 110 90 178 100 110 110 100 178 90 110 22 100 90 90Z"/>
+    <path stroke-width=".5" d="M100 100 61 61 96 90ZM100 100 139 61 110 96ZM100 100 139 139 104 110ZM100 100 61 139 90 104Z"/>
+  </symbol>
+</defs></svg>
+
+<div class="wrap">
+  <h1>The brand <em>in use.</em></h1>
+  <p class="intro">Each concept on the things Onego Shipping uses every day. Pick a concept and a colour in the bar below.</p>
+
+  <h2>Business cards.</h2>
+  <button type="button" class="sea-pick" data-for=".card-front" aria-pressed="false"><i></i>Water on the card</button>
+  <div class="row">
+    <div class="card card-front on-deep shadow ticks"><span class="deco"><svg viewBox="0 0 200 200"><use href="#rose"/></svg></span><span data-logo></span></div>
+    <div class="card card-back shadow">
+      <div class="card-top"><div><span class="hd">Marcel van Eijsden</span><span class="lbl">General Director</span></div><span data-logo="icon"></span></div>
+      <dl><dt>T</dt><dd>+31 10 506 56 72</dd><dt>E</dt><dd>mail@onego.nl</dd><dt>W</dt><dd>onego.nl</dd><dt>A</dt><dd>Waalhaven Oostzijde 85, 3087 BM Rotterdam</dd></dl>
+    </div>
+  </div>
+
+  <h2>E-mail signature.</h2>
+  <div class="mail shadow">
+    <div class="mail-bar"><i></i><i></i><i></i><span>New message</span></div>
+    <div class="mail-head">Subject: <b>Offer Rotterdam – Houston, steel coils</b></div>
+    <div class="mail-body">
+      <p>Dear Mr Jansen,</p>
+      <p>Thank you for your enquiry. Please find our offer for the shipment attached. We can load in Rotterdam in week 6.</p>
+      <p>Kind regards,</p>
+      <div class="sig">
+        <div class="sig-mark on-deep"><span data-logo></span></div>
+        <div class="sig-txt"><span class="hd">Marcel van Eijsden</span><span class="lbl">General Director</span>
+          +31 10 506 56 72<span class="sep">·</span><a href="#">mail@onego.nl</a><span class="sep">·</span><a href="#">onego.nl</a><br>Waalhaven Oostzijde 85, 3087 BM Rotterdam</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Letter and invoice.</h2>
+  <div class="row">
+    <div class="sheet shadow">
+      <div class="sheet-top"><span data-logo></span><div class="sheet-addr"><b>Onego Shipping</b><br>Waalhaven Oostzijde 85<br>3087 BM Rotterdam<br>+31 10 506 56 70<br>mail@onego.nl</div></div>
+      <div class="to">Jansen Steel Trading B.V.<br>Attn. Mr P. Jansen<br>Havenstraat 12<br>3011 AB Rotterdam<br><br><span class="meta">Rotterdam, 14 January 2027</span></div>
+      <span class="hd">Your shipment to <em>Houston.</em></span>
+      <p>Dear Mr Jansen,</p>
+      <p>Thank you for your enquiry. We are pleased to confirm that we can carry your steel coils from Rotterdam to Houston on our liner service, loading in week 6.</p>
+      <p>The vessel is box-shaped, open-hatch and geared, so your cargo is lifted with our own gear and stowed under deck. You will find the full offer and our sailing schedule enclosed.</p>
+      <p>If you have any questions, please call me directly.</p>
+      <p>Kind regards,<br><br><br>Marcel van Eijsden<br><span class="meta">General Director</span></p>
+      <div class="sheet-foot"><span>Onego Shipping</span><span>Waalhaven Oostzijde 85 · 3087 BM Rotterdam</span><span>onego.nl</span></div>
+    </div>
+    <div class="sheet inv shadow">
+      <div class="inv-band on-deep ticks"><span class="deco"><svg viewBox="0 0 200 200"><use href="#rose"/></svg></span><span data-logo></span><span class="hd"><em>Invoice</em></span></div>
+      <div class="inv-meta"><div><b>Jansen Steel Trading B.V.</b><br>Havenstraat 12<br>3011 AB Rotterdam</div>
+        <dl><dt>Invoice number</dt><dd>2027-0041</dd><dt>Date</dt><dd>14 January 2027</dd><dt>Due date</dt><dd>13 February 2027</dd><dt>Voyage</dt><dd>Rotterdam – Houston</dd></dl></div>
+      <table><thead><tr><th>Description</th><th>Quantity</th><th>Amount</th></tr></thead><tbody>
+        <tr><td>Ocean freight<small>Steel coils, Rotterdam – Houston</small></td><td>1,200 mt</td><td>€ 78,000.00</td></tr>
+        <tr><td>Terminal handling<small>Loading in Rotterdam</small></td><td>1,200 mt</td><td>€ 9,600.00</td></tr>
+        <tr><td>Documentation<small>Liner bill of lading</small></td><td>1</td><td>€ 150.00</td></tr>
+      </tbody></table>
+      <div class="inv-total"><div><span>Subtotal</span><span>€ 87,750.00</span></div><div><span>VAT 0%</span><span>€ 0.00</span></div><div class="sum on-deep"><span>Total</span><span>€ 87,750.00</span></div></div>
+      <div class="sheet-foot"><span>Onego Shipping</span><span>Waalhaven Oostzijde 85 · 3087 BM Rotterdam</span><span>onego.nl</span></div>
+    </div>
+  </div>
+
+  <h2>Presentation.</h2>
+  <button type="button" class="sea-pick" data-for=".slide" aria-pressed="false"><i></i>Water on the slide</button>
+  <div class="slide shadow">
+    <div class="slide-txt on-deep"><span class="deco"><svg viewBox="0 0 200 200"><use href="#rose"/></svg></span><span data-logo></span>
+      <span class="hd">Experience. <em>That’s the difference.</em></span><span class="rule"></span>
+      <p>Your best partner in cross-Atlantic trade.</p>
+      <div class="slide-foot lbl"><span>Company presentation</span><span>onego.nl</span></div></div>
+    <div class="slide-pic"></div>
+  </div>
+
+  <h2>Trade fair stand.</h2>
+  <div class="fair shadow"><div class="fair-stage">
+    <img src="../shared/photos/fair-stand.jpg" alt="The Onego stand at a trade fair, with the new branding on the back walls">
+    <div class="fp fp-logo fp-l" data-quad="755,-87 1139,80 1139,280 755,189"><span data-logo></span></div>
+    <div class="fp fp-logo fp-r" data-quad="1139,80 1543,2 1543,229 1139,280"><span data-logo></span></div>
+    <div class="fp fp-main" data-quad="755,189 1139,280 1139,795 755,900"><div data-map="0 40 1000 470"></div><svg class="fp-rose" viewBox="0 0 200 200"><use href="#rose"/></svg><div class="say">Experience. <em>That’s the difference.</em><span class="rule"></span></div></div>
+    <div class="fp fp-tv" data-quad="1179,286 1469,249 1471,426 1183,439"><span data-logo></span><span class="lbl">onego.nl</span></div>
+    <svg class="fair-top" viewBox="0 0 1600 1598" aria-hidden="true"><defs><filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>
+      <mask id="people"><polygon filter="url(#soft)" fill="#fff" points="750,493 772,490 781,503 784,530 783,560 779,585 790,598 796,618 784,628 815,606 850,589 843,577 835,545 832,500 845,478 877,469 905,474 922,495 929,540 921,577 923,589 950,606 970,619 977,582 984,547 1000,528 1035,521 1052,524 1062,514 1076,506 1145,505 1145,910 750,910"/></mask></defs>
+      <image href="../shared/photos/fair-stand.jpg" width="1600" height="1598" mask="url(#people)"/></svg>
+  </div></div>
+</div>
+
+<div class="bsw" role="toolbar" aria-label="Concept and colour">
+  <span>Concept</span><button data-c="1">1</button><button data-c="2">2</button><button data-c="3">3</button><i></i>
+  <span>Colour</span><button data-col="none">Onego</button><button data-col="green">Light Green</button><button data-col="sky">Light Blue</button><i></i>
+  <a href="../index.html">Websites</a>
+</div>
+
+<script src="../shared/map-data.js"></script>
+<script src="../shared/shared.js"></script>
+<script>
+(function () {
+  var root = document.documentElement, bar = document.querySelector('.bsw');
+  var state = { c: '1', col: 'none' };
+  try { var h = (location.hash || '').slice(1).split('-'); if (/^[123]$/.test(h[0])) state.c = h[0]; if (/^(green|sky)$/.test(h[1])) state.col = h[1]; } catch (e) {}
+  function apply() {
+    var three = state.c === '3';
+    root.setAttribute('data-concept', state.c);
+    root.setAttribute('data-palette', three ? 'chart' : 'onego');
+    if (!three && state.col !== 'none') root.setAttribute('data-second', state.col); else root.removeAttribute('data-second');
+    bar.querySelectorAll('[data-c]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === state.c); });
+    bar.querySelectorAll('[data-col]').forEach(function (b) { b.disabled = three; b.setAttribute('aria-pressed', !three && b.dataset.col === state.col); b.title = three ? 'Concept 3 keeps its own dark blue and water' : ''; });
+    history.replaceState(null, '', '#' + state.c + (three || state.col === 'none' ? '' : '-' + state.col));
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.c) state.c = b.dataset.c; if (b.dataset.col) state.col = b.dataset.col; apply();
+  });
+  apply();
+
+  /* concept 3: water behind the business card and the slide, each on or off */
+  document.querySelectorAll('.sea-pick').forEach(function (sea) {
+    sea.addEventListener('click', function () { var on = sea.getAttribute('aria-pressed') !== 'true'; sea.setAttribute('aria-pressed', on); document.querySelector(sea.dataset.for).classList.toggle('is-sea', on); });
+  });
+
+  /* trade fair photo: lay each panel over its wall (four corners in photo pixels → matrix3d) */
+  function solve(A, b) { var n = b.length, i, j, k; for (i = 0; i < n; i++) { var m = i; for (j = i + 1; j < n; j++) if (Math.abs(A[j][i]) > Math.abs(A[m][i])) m = j; var t = A[i]; A[i] = A[m]; A[m] = t; t = b[i]; b[i] = b[m]; b[m] = t; for (j = i + 1; j < n; j++) { var f = A[j][i] / A[i][i]; for (k = i; k < n; k++) A[j][k] -= f * A[i][k]; b[j] -= f * b[i]; } } var x = []; for (i = n - 1; i >= 0; i--) { var s = b[i]; for (j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; } return x; }
+  document.querySelectorAll('.fp[data-quad]').forEach(function (el) {
+    var w = el.offsetWidth, hh = el.offsetHeight, src = [[0, 0], [w, 0], [w, hh], [0, hh]], dst = el.dataset.quad.split(' ').map(function (p) { return p.split(',').map(Number); }), A = [], b = [];
+    for (var i = 0; i < 4; i++) { var x = src[i][0], y = src[i][1], u = dst[i][0], v = dst[i][1]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); }
+    var m = solve(A, b);
+    el.style.transform = 'matrix3d(' + [m[0], m[3], 0, m[6], m[1], m[4], 0, m[7], 0, 0, 1, 0, m[2], m[5], 0, 1].join(',') + ')';
+  });
+  var fair = document.querySelector('.fair'), stage = document.querySelector('.fair-stage');
+  function fit() { stage.style.transform = 'scale(' + fair.getBoundingClientRect().width / 1600 + ')'; }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+})();
+</script>
+</body>
+</html>

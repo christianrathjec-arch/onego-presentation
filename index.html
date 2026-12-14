@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-noswitch>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onego Shipping — concept directions</title>
+<meta name="claude:search" content="Homepage concept directions for the Onego Shipping website, shown side by side. Open a concept to see the full page and use the bar at the bottom to switch between concepts and colour sets. Website design concepts, style directions, moodboard comparison.">
+<link rel="stylesheet" href="shared/palettes.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #17181A; color: #EDEDED; font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { width: min(1500px, 100% - 48px); margin-inline: auto; padding: 56px 0 90px; }
+  header { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: end; justify-content: space-between; margin-bottom: 44px; }
+  h1 { margin: 0 0 10px; font-size: clamp(28px, 3.4vw, 44px); font-weight: 650; letter-spacing: -.025em; line-height: 1.1; }
+  header p { margin: 0; color: #A5A7AB; max-width: 46em; }
+  a { color: inherit; }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tool { text-decoration: none; height: 44px; padding: 0 18px; border-radius: 99px; display: inline-flex; align-items: center; gap: 10px; background: #926947; color: #fff; font-weight: 600; font-size: 14.5px; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 26px; }
+  .card { background: #202225; border: 1px solid #2E3135; border-radius: 18px; overflow: hidden; display: grid; }
+  .shot { position: relative; aspect-ratio: 1440 / 900; overflow: hidden; background: #111; display: block; }
+  .shot iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .body { padding: 20px 22px 22px; display: grid; gap: 10px; }
+  .body h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.015em; display: flex; gap: 12px; align-items: baseline; }
+  .body h2 span { font-size: 13px; color: #926947; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .body p { margin: 0; color: #A5A7AB; font-size: 14.5px; }
+  .pals { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; font-size: 12px; color: #8B8E93; }
+  .pals a { width: 26px; height: 26px; border-radius: 50%; display: block; background: linear-gradient(135deg, var(--bg) 0 38%, var(--second) 38% 70%, var(--deep) 70%); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); position: relative; }
+  .pals a:hover { box-shadow: 0 0 0 2px #fff; }
+  .pals a[data-own]::after { content: ""; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #926947; box-shadow: 0 0 0 2px #202225; }
+  .note { margin-top: 40px; color: #8B8E93; font-size: 14px; max-width: 60em; }
+  @media (max-width: 600px) { .wrap { width: calc(100% - 32px); padding-top: 32px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Onego Shipping — concept directions</h1>
+      <p>Click a picture to open the concept.</p>
+    </div>
+    <div class="tools"><a class="tool" href="brand/index.html">Brand in use</a><a class="tool" href="logo-motion/index.html">Logo reveal</a></div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <p class="note">All figures, vessel data and routes are sample content and still to be confirmed by Onego. Pictures are AI-generated placeholder photos, not Onego’s own ships; real photography replaces them later.</p>
+</div>
+<script>
+  var CONCEPTS = [
+    ['1', '1-lighthouse', 'Lighthouse (current site, modernised)', 'Their current site, modernised: Onego brown and white, the lighthouse and its beam as a returning element.'],
+    ['2', '2-flat-map-panels', 'Flat map panels', 'Flat panels like slides, the map with flags, photo panels and moving water behind the dark blocks.'],
+    ['3', '3-chart-room', 'Chart room', 'Moving water behind hero, fleet and contact, with a nautical chart and calm editorial type.']
+  ];
+  document.getElementById('grid').innerHTML = CONCEPTS.map(function (c) {
+    return '<article class="card"><a class="shot" href="' + c[1] + '/index.html" aria-label="Open concept ' + c[0] + ', ' + c[2] + '"><iframe src="' + c[1] + '/index.html" name="onego-thumb" loading="lazy" tabindex="-1" title=""></iframe></a>' +
+      '<div class="body"><h2><span>0' + c[0] + '</span>' + c[2] + '</h2><p>' + c[3] + '</p></div></article>';
+  }).join('');
+  function fit() {
+    document.querySelectorAll('.shot').forEach(function (s) {
+      s.firstChild.style.transform = 'scale(' + s.getBoundingClientRect().width / 1440 + ')';
+    });
+  }
+  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+</script>
+</body>
+</html>

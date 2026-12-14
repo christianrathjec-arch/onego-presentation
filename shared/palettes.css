@@ -1,0 +1,138 @@
+/* ==========================================================================
+   ONEGO — COLOUR MAP (the one place where colours live)
+
+   Five colour sets. Every set fills in the SAME list of names ("tokens").
+   The five concept pages only ever use the names, never a hex code, so any
+   colour set can be put on any concept: <html data-palette="navy">.
+
+   To change a colour everywhere: change it here, save, reload.
+   To add a sixth set: copy one block, give it a new name, and add that name
+   to the PALETTES list at the top of shared.js.
+
+   What each name is for
+   --bg            page background
+   --bg-alt        background of every other section
+   --surface       cards and panels
+   --surface-alt   a second, slightly different card tone
+   --ink           normal text
+   --ink-soft      quieter text
+   --line          thin lines and card edges
+   --accent        the logo bronze (same in every set)
+   --accent-strong darker bronze: hover, small bronze text on light
+   --accent-soft   pale bronze tint
+   --on-accent     text on a bronze button
+   --second        the set's own second colour
+   --second-soft   pale tint of it
+   --on-second     text on the second colour
+   --deep          dark sections (footer, dark panels)
+   --deep-alt      cards inside a dark section
+   --on-deep       text on dark
+   --on-deep-soft  quieter text on dark
+   --line-deep     thin lines on dark
+   --accent-on-deep lighter bronze that stays readable on dark
+   --sky-1 --sky-2 --sea-1 --sea-2 --sun   colours of the placeholder pictures
+   ========================================================================== */
+
+/* 1 · FOG — cool grey-green. Home concept: 1 Soft data cards */
+[data-palette="fog"] {
+  --bg: #E6ECEA;  --bg-alt: #D8E1DE;  --surface: #F5F8F7;  --surface-alt: #EDF2F0;
+  --ink: #1D2A2A;  --ink-soft: #566665;  --line: #C5D1CE;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #E3D3C4;  --on-accent: #FFFFFF;
+  --second: #4A7873;  --second-soft: #BFD6D2;  --on-second: #FFFFFF;
+  --deep: #1F2E2E;  --deep-alt: #2A3C3B;  --on-deep: #EEF3F1;  --on-deep-soft: #A9BAB7;
+  --line-deep: #3B4F4D;  --accent-on-deep: #C39A77;
+  --sky-1: #CFDDD9;  --sky-2: #F3EEE6;  --sea-1: #7FA6A1;  --sea-2: #2F5451;  --sun: #EFCFAB;
+}
+
+/* 3 · NAVY — deep blue and cool grey. Home concept: 3 Flat map panels */
+[data-palette="navy"] {
+  --bg: #E9EDF2;  --bg-alt: #D6DCE5;  --surface: #F6F8FB;  --surface-alt: #EBEFF5;
+  --ink: #0F1B2D;  --ink-soft: #4C5A70;  --line: #C3CCD9;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #E6D6C7;  --on-accent: #FFFFFF;
+  --second: #1E3A5F;  --second-soft: #BECBDD;  --on-second: #FFFFFF;
+  --deep: #0E1A2B;  --deep-alt: #17273D;  --on-deep: #EEF2F7;  --on-deep-soft: #9CABC0;
+  --line-deep: #2A3B54;  --accent-on-deep: #C79A72;
+  --sky-1: #B9CADF;  --sky-2: #EEF1F5;  --sea-1: #3F628F;  --sea-2: #142A47;  --sun: #F3DCC2;
+}
+
+/* 4 · CLASSIC — white, charcoal, bronze (today's Onego colours). Home concept: 4 Current site, modernised */
+:root:not([data-palette]),
+[data-palette="classic"] {
+  --bg: #FFFFFF;  --bg-alt: #F5F3EF;  --surface: #FFFFFF;  --surface-alt: #F5F3EF;
+  --ink: #1A1D21;  --ink-soft: #5C6166;  --line: #E1DDD6;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #EADDD0;  --on-accent: #FFFFFF;
+  --second: #3B4246;  --second-soft: #C9CCCC;  --on-second: #FFFFFF;
+  --deep: #111214;  --deep-alt: #1A1D21;  --on-deep: #F4F1EC;  --on-deep-soft: #A6A8AA;
+  --line-deep: #2E3236;  --accent-on-deep: #B98A63;
+  --sky-1: #C9D0D5;  --sky-2: #F5F3EF;  --sea-1: #7C8A93;  --sea-2: #2C353B;  --sun: #F0DFCB;
+}
+
+/* 5 · SEA GREEN — paper and dark sea green. Home concept: 5 Chart room */
+[data-palette="chart"] {
+  --bg: #F1EDE2;  --bg-alt: #E5DFCF;  --surface: #F8F5EC;  --surface-alt: #EEE9DB;
+  --ink: #12302C;  --ink-soft: #4F6661;  --line: #CFC8B4;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #E6D7C3;  --on-accent: #FFFFFF;
+  --second: #1E5048;  --second-soft: #BCCFC6;  --on-second: #FFFFFF;
+  --deep: #0E2926;  --deep-alt: #163633;  --on-deep: #EFEBDD;  --on-deep-soft: #9DB3AC;
+  --line-deep: #2A4A45;  --accent-on-deep: #C89B72;
+  --sky-1: #C4D6CC;  --sky-2: #F1EDE2;  --sea-1: #3E7168;  --sea-2: #0F322E;  --sun: #EDD3AC;
+}
+
+/* 6 · MARINE — strong navy blue with more contrast (test, 8 Dec). Home concept: 1 Soft data cards */
+[data-palette="marine"] {
+  --bg: #E4EAF3;  --bg-alt: #CBD6E6;  --surface: #FFFFFF;  --surface-alt: #EDF2F9;
+  --ink: #081325;  --ink-soft: #3D4C66;  --line: #B4C1D6;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #EAD9C8;  --on-accent: #FFFFFF;
+  --second: #123A78;  --second-soft: #A9BEDF;  --on-second: #FFFFFF;
+  --deep: #071630;  --deep-alt: #10284F;  --on-deep: #F2F5FA;  --on-deep-soft: #9FB1CE;
+  --line-deep: #24406E;  --accent-on-deep: #D3A57B;
+  --sky-1: #A9C0E0;  --sky-2: #EEF2F8;  --sea-1: #2F5C9E;  --sea-2: #0B2350;  --sun: #F3DCC2;
+}
+
+/* Onego brown and white, as on their current website (concept 1, lighthouse). */
+[data-palette="onego"] {
+  --bg: #FFFFFF;  --bg-alt: #F7F3EE;  --surface: #FFFFFF;  --surface-alt: #F7F3EE;
+  --ink: #2A2019;  --ink-soft: #6B5E53;  --line: #E6DED4;
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: #EADDD0;  --on-accent: #FFFFFF;
+  --second: #926947;  --second-soft: #E3D2C1;  --on-second: #FFFFFF;
+  --deep: #2E2118;  --deep-alt: #3D2D21;  --on-deep: #F8F3EC;  --on-deep-soft: #C4B4A4;
+  --line-deep: #564234;  --accent-on-deep: #D2A57C;
+  --sky-1: #9CC3E4;  --sky-2: #F7F3EE;  --sea-1: #4D86B8;  --sea-2: #2E2118;  --sun: #FFF1C2;
+}
+
+/* OPTION (11 Dec): a new LIGHT colour as background colour, next to the Onego bronze.
+   Switched on with <html data-second="green"> or <html data-second="sky">
+   (the "Colours" button in the switch bar cycles Onego → Light Green → Light Blue).
+   - the light backgrounds follow the colour, the way Onego's own version uses cream next
+     to the brown: page = very light tint, every other section a step darker
+   - the "dark" surfaces (fleet, footer, dark blocks) become the colour itself, with dark text
+   - class "tz" = colour zone (the hero), "tz--streak" = with the diagonal light streak
+   To add a colour: copy one of the two blocks below and change the values. */
+html[data-second="green"] {     /* Light Green #BFD9DC: the light tint of Atlantic Teal #1F7180 */
+  --z-hi: #BFD9DC;  --z: #BFD9DC;  --z-mid: #C6DEE0;  --z-a: #B4D2D6;  --z-b: #B8D5D8;  --z-lo: #ACCDD1;  --z-deep: #B1D0D4;
+  --z-card: #D2E5E7;  --z-soft: #3F5F65;  --z-line: #98BFC4;  --z-ink: #0F2F35;
+  --t-bg: #F4F9F9;  --t-alt: #E4F0F1;  --t-alt2: #D5E7E9;  --t-line: #C9DCDF;  --t-soft: #BFD9DC;
+}
+html[data-second="sky"] {       /* Light Blue #C0D0EC */
+  --z-hi: #C0D0EC;  --z: #C0D0EC;  --z-mid: #C6D5EF;  --z-a: #B6C8E9;  --z-b: #BACBEA;  --z-lo: #AFC3E6;  --z-deep: #B4C7E8;
+  --z-card: #D3DEF3;  --z-soft: #45557A;  --z-line: #9DB3DB;  --z-ink: #14213D;
+  --t-bg: #F7F9FD;  --t-alt: #EBF0FA;  --t-alt2: #DFE8F6;  --t-line: #CFDAEE;  --t-soft: #C0D0EC;
+}
+html[data-second] {
+  --teal-streak: linear-gradient(114deg, transparent 36%, rgba(255, 255, 255, .10) 44%, rgba(255, 255, 255, .34) 52%, rgba(255, 255, 255, .10) 60%, transparent 68%), linear-gradient(114deg, var(--z-lo) 0%, var(--z-hi) 56%, var(--z-deep) 100%);
+  --bg: var(--t-bg);  --bg-alt: var(--t-alt);  --surface-alt: var(--t-alt);  --line: var(--t-line);  --second-soft: var(--t-soft);
+  --deep: var(--z-hi);  --deep-alt: var(--z-mid);  --on-deep: var(--z-ink);  --on-deep-soft: var(--z-soft);
+  --line-deep: var(--z-line);  --accent-on-deep: #7A5638;  --sun: #FFFFFF;
+}
+html[data-second] .tz {
+  --bg: var(--z);  --bg-alt: var(--z);  --surface: var(--z-card);  --surface-alt: var(--z-card);
+  --ink: var(--z-ink);  --ink-soft: var(--z-soft);  --line: color-mix(in srgb, var(--z-ink) 22%, transparent);
+  --accent: #926947;  --accent-strong: #7A5638;  --accent-soft: rgba(146, 105, 71, .2);  --on-accent: #FFFFFF;
+  --deep: var(--z-lo);  --deep-alt: var(--z-card);  --on-deep: var(--z-ink);  --on-deep-soft: var(--z-soft);  --line-deep: color-mix(in srgb, var(--z-ink) 22%, transparent);  --accent-on-deep: #7A5638;
+  --logo-bronze: #926947;
+  color: var(--ink);
+  background: var(--z);
+}
+html[data-second] .tz .ologo { --logo-bronze: #926947; }
+html[data-second] .tz.tz--streak { background: var(--teal-streak); }
+html[data-second] .tz .omap-land { fill: rgba(255, 255, 255, .6); }
