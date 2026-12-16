@@ -144,7 +144,7 @@
     THEMES.forEach(function (t) {
       h += '<a href="' + base + t.path + '/index.html" title="' + t.id + ' · ' + t.name + '"' + (t.id === theme ? ' aria-current="page"' : '') + '>' + t.id + '</a>';
     });
-    h += '</div><span class="osw-sep"></span><a class="osw-link" href="' + base + 'index.html">All concepts</a><a class="osw-link" href="' + base + 'brand/index.html#' + theme + '">Brand in use</a><button class="osw-link osw-col" title="Onego colours only, or with Light Green or Light Blue as a new background colour"></button><button class="osw-link osw-pic" title="Switch between photos and drawn pictures"></button><button class="osw-min" title="Hide or show this bar">–</button>';
+    h += '</div><span class="osw-sep"></span><a class="osw-link" href="' + base + 'index.html#phase-1">All concepts</a><a class="osw-link" href="' + base + 'brand/index.html#' + theme + '">Brand in use</a><button class="osw-link osw-col" title="Onego colours only, or with Light Green or Light Blue as a new background colour"></button><button class="osw-link osw-pic" title="Switch between photos and drawn pictures"></button><button class="osw-min" title="Hide or show this bar">–</button>';
     bar.innerHTML = h;
     document.body.appendChild(bar);
     var pic = bar.querySelector('.osw-pic');

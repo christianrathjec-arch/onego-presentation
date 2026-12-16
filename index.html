@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Onego Shipping — concept directions</title>
+<title>Onego Shipping — website progress</title>
 <meta name="claude:search" content="Homepage concept directions for the Onego Shipping website, shown side by side. Open a concept to see the full page and use the bar at the bottom to switch between concepts and colour sets. Website design concepts, style directions, moodboard comparison.">
 <link rel="stylesheet" href="shared/palettes.css">
 <style>
@@ -30,20 +30,60 @@
   .pals a:hover { box-shadow: 0 0 0 2px #fff; }
   .pals a[data-own]::after { content: ""; position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; border-radius: 50%; background: #926947; box-shadow: 0 0 0 2px #202225; }
   .note { margin-top: 40px; color: #8B8E93; font-size: 14px; max-width: 60em; }
-  @media (max-width: 600px) { .wrap { width: calc(100% - 32px); padding-top: 32px; } }
+  .tabs { display: inline-flex; padding: 5px; border-radius: 99px; background: #202225; border: 1px solid #2E3135; margin-bottom: 40px; }
+  .tabs button { all: unset; cursor: pointer; height: 46px; padding: 0 24px; border-radius: 99px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; color: #A5A7AB; white-space: nowrap; }
+  .tabs button small { font-weight: 500; font-size: 13px; opacity: .75; }
+  .tabs button[aria-selected="true"] { background: #926947; color: #fff; }
+  .tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [role="tabpanel"][hidden] { display: none; }
+  .p2 { display: grid; grid-template-columns: 7fr 4fr; gap: 26px; align-items: start; }
+  .pages { display: grid; gap: 8px; }
+  .pages a { text-decoration: none; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 15px 20px; border-radius: 14px; background: #202225; border: 1px solid #2E3135; font-weight: 600; }
+  .pages a:hover { border-color: #926947; }
+  .pages a span { font-weight: 400; font-size: 13.5px; color: #8B8E93; text-align: right; }
+  .pages a.sub { margin-left: 22px; }
+  @media (max-width: 1000px) { .p2 { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .tabs button { padding: 0 16px; } .tabs button small { display: none; }
+  .wrap { width: calc(100% - 32px); padding-top: 32px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>Onego Shipping — concept directions</h1>
-      <p>Click a picture to open the concept.</p>
+      <h1>Onego Shipping — website progress</h1>
+      <p id="lead"></p>
     </div>
-    <div class="tools"><a class="tool" href="brand/index.html">Brand in use</a><a class="tool" href="logo-motion/index.html">Logo reveal</a></div>
+    <div class="tools" id="tools1"><a class="tool" href="brand/index.html">Brand in use</a><a class="tool" href="logo-motion/index.html">Logo reveal</a></div>
   </header>
-  <div class="grid" id="grid"></div>
-  <p class="note">All figures, vessel data and routes are sample content and still to be confirmed by Onego. Pictures are AI-generated placeholder photos, not Onego’s own ships; real photography replaces them later.</p>
+  <div class="tabs" role="tablist" aria-label="Project phase">
+    <button role="tab" id="tab-1" aria-controls="phase-1" data-phase="1">Phase 1 <small>Direction</small></button>
+    <button role="tab" id="tab-2" aria-controls="phase-2" data-phase="2">Phase 2 <small>Website</small></button>
+  </div>
+  <section role="tabpanel" id="phase-1" aria-labelledby="tab-1">
+    <div class="grid" id="grid"></div>
+    <p class="note">All figures, vessel data and routes are sample content and still to be confirmed by Onego. Pictures are AI-generated placeholder photos, not Onego’s own ships; real photography replaces them later.</p>
+  </section>
+  <section role="tabpanel" id="phase-2" aria-labelledby="tab-2" hidden>
+    <div class="p2">
+      <article class="card"><a class="shot" href="phase-2/index.html" aria-label="Open the website"><iframe data-src="phase-2/index.html" name="onego-thumb" tabindex="-1" title=""></iframe></a>
+        <div class="body"><h2><span>V1</span>The website, version 1</h2><p>The chosen direction worked out as a full website: round blocks in white, bronze and dark brown, with the moving water in the header and the footer. This first version is about the structure: every page is there and can be clicked through.</p></div></article>
+      <nav class="pages" aria-label="Pages">
+        <a href="phase-2/index.html">Home <span>9 sections</span></a>
+        <a href="phase-2/about-us/index.html">About Us <span>profile, mission, history, partners</span></a>
+        <a class="sub" href="phase-2/about-us/team/index.html">Meet the Team <span>per department</span></a>
+        <a href="phase-2/fleet/index.html">Our Fleet <span>16 vessels</span></a>
+        <a class="sub" href="phase-2/fleet/onego-elbe/index.html">Vessel page <span>one per vessel</span></a>
+        <a href="phase-2/services/index.html">Services <span>with Where we operate</span></a>
+        <a href="phase-2/cargo/index.html">Cargo <span>three categories</span></a>
+        <a href="phase-2/news/index.html">News <span>overview</span></a>
+        <a class="sub" href="phase-2/news/lifted-with-our-own-gear/index.html">News article <span>one per article</span></a>
+        <a href="phase-2/contact/index.html">Contact <span>details, network, form</span></a>
+        <a href="phase-2/documents/index.html">Documents <span>liner documents</span></a>
+      </nav>
+    </div>
+    <p class="note">Version 1 shows the structure. Texts come from the current onego.nl where they exist; news items, vessel specifications and pictures are stand-ins until Onego supplies the real ones. The look is refined in the next versions.</p>
+  </section>
 </div>
 <script>
   var CONCEPTS = [
@@ -57,10 +97,25 @@
   }).join('');
   function fit() {
     document.querySelectorAll('.shot').forEach(function (s) {
-      s.firstChild.style.transform = 'scale(' + s.getBoundingClientRect().width / 1440 + ')';
+      s.querySelector('iframe').style.transform = 'scale(' + s.getBoundingClientRect().width / 1440 + ')';
     });
   }
-  fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  var LEAD = { 1: 'Phase 1: three concept directions. Click a picture to open a concept.', 2: 'Phase 2: the chosen direction, built out as the full website.' };
+  function phase(n, push) {
+    [1, 2].forEach(function (i) {
+      document.getElementById('phase-' + i).hidden = i !== n;
+      document.getElementById('tab-' + i).setAttribute('aria-selected', i === n);
+    });
+    document.getElementById('lead').textContent = LEAD[n];
+    document.getElementById('tools1').style.display = n === 1 ? '' : 'none';
+    document.querySelectorAll('#phase-' + n + ' iframe[data-src]').forEach(function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); });
+    if (push) history.replaceState(null, '', '#phase-' + n);
+    fit();
+  }
+  document.querySelectorAll('.tabs button').forEach(function (b) { b.addEventListener('click', function () { phase(+b.getAttribute('data-phase'), true); }); });
+  window.addEventListener('hashchange', function () { phase(location.hash === '#phase-1' ? 1 : 2); });
+  phase(location.hash === '#phase-1' ? 1 : 2);
+  window.addEventListener('resize', fit); window.addEventListener('load', fit);
 </script>
 </body>
 </html>
